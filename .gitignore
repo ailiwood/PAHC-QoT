@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data (never commit raw data)
+data/raw/
+data/interim/
+*.zip
+*.parquet
+*.pkl
+*.h5
+*.hdf5
+*.pth
+*.bin
+*.pt
+
+# Model weights and checkpoints
+checkpoints/
+model_weights/
+*.ckpt
+
+# Secrets & tokens
+*.token
+*.key
+*secret*
+*credential*
+.env
+**/hhi_download_manifest.yaml
+
+# Logs
+*.log
+logs/
+
+# Temporary
+tmp/
+temp/
+*.tmp
+.catboost_info/
+autogluon/
+
+# Pytest
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Conda
+.packages/
+
+# LaTeX auxiliary
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fdb_latexmk
+*.fls

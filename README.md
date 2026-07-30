@@ -1,6 +1,5 @@
 # PAHC-QoT: Physics-Anchored Hybrid Committees for QoT Estimation under WDM Configuration Shift
 
-[![DOI](https://zenodo.org/badge/DOI/PENDING.svg)](PENDING)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 This repository contains the frozen experiment code, configuration, predictions, and analysis scripts for the manuscript:

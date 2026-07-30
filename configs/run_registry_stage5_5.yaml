@@ -1,0 +1,44 @@
+# Stage 5.5 Run Registry — Evidence Closure (FINAL)
+# Completed: 2026-07-28
+# Output: releases/experiment_freeze_v3_1_20260728/
+
+gates:
+  STATE_RECONCILIATION_GATE: PASS
+  EXPERIMENTAL_UNIT_GATE_V3_1: PASS
+  ACTIVE_PROBING_COMPARATIVE_GATE: PASS_NEGATIVE_RESULT
+  MULTI_TASK_ABLATION_GATE_V3_1: PASS
+  EMPIRICAL_RISK_CONTROL_GATE: PASS_NEGATIVE_RESULT
+  EXTERNAL_REPLICATION_CLAIM_GATE: PASS
+  REFERENCE_AUDIT_GATE: PASS
+  MANUSCRIPT_WRITING_GATE: OPEN_WITH_LIMITATION
+
+claims_removed:
+  - PROBE_EFFICIENT (PAHC composite does not beat maximin/stratified)
+  - RISK_CONTROLLED (conformal fails on hard shifts: 0% coverage)
+
+recommended_title: >-
+  Physics-Anchored Hybrid Committees for QoT Estimation
+  under WDM Configuration Shift
+
+key_results:
+  ablation:
+    physics_vs_nophysics_distance: "MAE 0.393 vs 1.962 (5x improvement)"
+    physics_adds_nothing_easy_shifts: true
+    tabpfn_fails_hard_shifts: "MAE 4.180 on distance_out"
+  active_probing:
+    best_strategy: maximin
+    pahc_composite_does_not_win: true
+  risk_control:
+    conformal_works_modulation: "68-87% coverage"
+    conformal_fails_distance_baud: "0% coverage"
+  external:
+    best_model: CatBoost
+    catboost_mae_log10_ber: 0.493
+
+assets:
+  freeze_path: releases/experiment_freeze_v3_1_20260728/
+  num_files: 32
+  bibtex_entries: 29
+  active_probing_records: 375
+  ablation_records: 27
+  risk_control_records: 18

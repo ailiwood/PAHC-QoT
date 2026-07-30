@@ -10,8 +10,8 @@ authors:
   - given-names: Huabin
     family-names: Xu
     affiliation: "Shanghai Polytechnic University"
-repository-code: "https://github.com/PENDING/PAHC-QoT"
-url: "https://github.com/PENDING/PAHC-QoT"
+repository-code: "https://github.com/ailiwood/PAHC-QoT"
+url: "https://github.com/ailiwood/PAHC-QoT"
 abstract: "Physics-Anchored Hybrid Committee (PAHC) for quality-of-transmission estimation in WDM optical networks under explicit configuration shift."
 keywords:
   - optical networks

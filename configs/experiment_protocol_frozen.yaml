@@ -1,0 +1,181 @@
+# 实验协议冻结 (YAML 镜像，与 docs/experiment_protocol_frozen.md 同步)
+# 版本：v0.1 (2026-07-27) · 状态：初版冻结，待 Stage 1 后修正
+
+version: "0.1"
+date: "2026-07-27"
+status: "frozen_initial_pending_stage1"
+
+project:
+  root: "."  # project root; resolved at runtime from script location
+  primary_topic: "PAHC for QoT Estimation under WDM Configuration Shift"
+  target_journal: "JOCN"
+
+protocol:
+  immutable_inputs:
+    - "CLAUDE.md"
+    - "workflow.md"
+    - "00最终研究设计/选题推荐与选题设计.md"
+    - "autopilot_experiment_contract_v2.yaml"
+    - "this_yaml"
+
+  target_label_candidates_priority:
+    - "EVM"
+    - "Q-factor"
+    - "GSNR"
+    - "OSNR"
+    - "log10_preFEC_BER_with_censoring"
+  target_label_independence_rule: "R7_no_derivable_from_I0"
+
+  information_tiers:
+    I0:
+      fields:
+        - "distance_km"
+        - "modulation_format"
+        - "baud_rate_GHz"
+        - "wdm_profile_id"
+        - "channel_spacing_GHz"
+        - "launch_power_dBm"
+        - "amplifier_setting_id"
+        - "n_spans"
+        - "fiber_type"
+        - "dispersion_parameter"
+      forbidden_fields:
+        - "any field measured in same batch as target label"
+        - "threshold-crossing counts"
+        - "Q-factor if derived from EVM/BER"
+    I1:
+      fields:
+        - "per_channel_power_monitor_dBm"
+        - "equipment_temperature"
+        - "equipment_age_hours"
+      role: "enhancement_only_not_in_main_task"
+    I2:
+      fields:
+        - "full_C_band_spectrum"
+        - "constellation_diagram"
+      role: "optional_separate_task"
+
+  configuration_group:
+    key_template: "(modulation_format, baud_rate_GHz, distance_km, wdm_profile_id, launch_power_dBm, amplifier_setting_id, session_id)"
+    required_min_groups: 50
+    preferred_groups: 150
+    duplicate_measurement_policy: "same_config_group_aggregated_in_metrics_not_split_across_train_test"
+
+  outer_tasks:
+    candidates:
+      - "distance_out"
+      - "modulation_out"
+      - "baud_rate_out"
+      - "wdm_profile_out"
+      - "launch_power_regime_out_optional"
+    minimum_real_condition_out_tasks: 3
+    outer_evaluation_unit: "configuration_family_or_outer_task"
+    random_line_split_main_result: false
+
+  split_contract:
+    development_fraction: 0.60
+    calibration_fraction: 0.20
+    outer_test_fraction: 0.20
+    freeze_after_protocol: true
+    min_query_groups_per_outer_test_task: 100
+
+  support_budgets_k: [5, 10, 20, 40, 80]
+  primary_support_budgets: [20, 40, 80]
+  small_k_rule: "k_lt_20_no_strong_coverage_guarantee"
+
+  primary_metrics:
+    - "MAE_per_config_group"
+    - "RMSE_per_config_group"
+    - "P95_absolute_error"
+    - "configuration_family_conditional_coverage"
+    - "false_accept_rate"
+    - "risk_coverage_AUC"
+    - "additional_measurements_to_safe_decision"
+  secondary_metrics:
+    - "bias"
+    - "R2_secondary_only"
+    - "Spearman_rho"
+    - "runtime_seconds"
+    - "interval_width"
+  forbidden_primary_metrics:
+    - "R2_approx_1_as_innovation_evidence"
+
+  pafmc:
+    combination_methods:
+      - "uniform_mean"
+      - "median"
+      - "nonnegative_ridge_dev_only"
+      - "simplex_constrained_stacking_dev_only"
+    residual_modes:
+      - "direct_target"
+      - "physics_residual"
+      - "hybrid_direct_plus_residual"
+    acquisition_components:
+      - "U_disagreement"
+      - "U_quantile"
+      - "D_coverage"
+      - "physics_committee_disagreement"
+    acquisition_weight_selection: "development_only_nested_group_cv"
+    prohibited:
+      - "fit_committee_weights_on_outer_test"
+      - "select_acquisition_weights_from_final_test"
+      - "drop_unfavorable_outer_tasks"
+
+  active_probing_strategies_required:
+    - "stratified_random"
+    - "maximin_or_kcenter_coverage"
+    - "GPR_variance"
+    - "best_single_model_uncertainty"
+    - "PAFMC_committee_score"
+  replay_rules:
+    start_from_same_support: true
+    reveal_labels_only_after_selection: true
+    repeat_across_seeds_and_outer_tasks: true
+    save_step_choices_and_metrics: true
+
+  ablations_required:
+    - "no_physics_anchor"
+    - "direct_instead_of_residual"
+    - "no_committee_disagreement"
+    - "no_D_coverage"
+    - "no_target_domain_calibration"
+    - "single_TFM_instead_of_committee"
+    - "uniform_vs_learned_weights"
+    - "no_risk_control_point_only_decision"
+  minimum_ablations: 8
+
+  statistics:
+    resampling_unit: "configuration_group_or_outer_task"
+    methods:
+      - "paired_cluster_bootstrap_95CI"
+      - "Wilcoxon_signed_rank_outer_tasks_ge_6"
+    multiplicity: "Holm_correction_prespecified_family"
+    must_report:
+      - "effect_size"
+      - "confidence_interval"
+      - "per_task_results"
+      - "average_results"
+
+  valid_advantage_dimensions:
+    - "lower_error_at_fixed_budget"
+    - "lower_budget_at_matched_error_or_risk"
+    - "narrower_intervals_at_matched_coverage"
+    - "lower_FAR_at_matched_automation_coverage"
+    - "better_robustness_in_prespecified_shift"
+  no_universal_superiority_claim: true
+  primary_claim_selection: "frozen_from_dev_evidence_before_final_test"
+
+  final_test_rules:
+    run_frozen_candidates_only: true
+    no_post_hoc_tuning: true
+    no_hiding_unfavorable_results: true
+    full_results_in_appendix_or_supplementary: true
+
+# 实际字段值待 Stage 1 数据审计后填充
+stage1_dependent:
+  actual_target_label: null
+  actual_min_config_groups: null
+  actual_outer_task_count: null
+  actual_target_missing_rate: null
+  actual_I0_field_list: null
+  actual_I0_forbidden_field_list: null

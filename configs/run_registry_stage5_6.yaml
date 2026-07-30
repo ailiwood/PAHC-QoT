@@ -1,0 +1,64 @@
+# Stage 5.6 Run Registry — Final Audit (v3.2)
+# Completed: 2026-07-28
+
+gates:
+  FREEZE_INTERNAL_CONSISTENCY_GATE:
+    status: PASS
+    evidence: docs/freeze_v3_1_internal_consistency_audit.md
+    verdict: "v3.1 count errors corrected (375 not 625 cells; 3 tasks not 5; 5 strategies not 6)"
+
+  CAV_SEMANTIC_RECONCILIATION_GATE:
+    status: PASS
+    evidence: docs/cav_profile_reconciliation_v3_2.md
+    verdict: "184 distinct 80-bit binary vectors; 0 duplicates; Santos 2024 '88' = per-CUT count"
+
+  STATISTICAL_INFERENCE_GATE_V3_2:
+    status: PASS
+    evidence: docs/experimental_unit_contract_v3_2.md
+    verdict: "2,944 WDM-state clusters; hierarchical bootstrap confirmed"
+
+  ACTIVE_PROBING_REPORTING_GATE:
+    status: PASS
+    evidence: docs/freeze_v3_1_internal_consistency_audit.md
+    verdict: "AULC terminology corrected; 375 cells (5 strategies x 3 tasks x 5 seeds x 5 k); PAHC composite does not win"
+
+  STACKING_LEAKAGE_AUDIT_GATE:
+    status: PASS
+    evidence: docs/nnls_stacking_audit_v3_2.md
+    verdict: "0.237 anomaly not reproducible; NNLS = uniform aggregation on all tasks; NNLS removed from main table"
+
+  ABLATION_REPORTING_GATE:
+    status: PASS
+    evidence: docs/nnls_stacking_audit_v3_2.md
+    verdict: "Physics anchor gives 5x on distance shift; negligible on modulation/baud; shift-specific benefit confirmed"
+
+  CONFORMAL_FAILURE_ANALYSIS_GATE:
+    status: PASS
+    evidence: docs/conformal_implementation_audit_v3_2.md
+    verdict: "Group-aware not actually implemented (degenerate to split); conformal fails on hard shifts; method renamed to diagnostic"
+
+  REFERENCE_AUDIT_GATE_V3_2:
+    status: PASS
+    evidence: paper/references/reference_audit.csv
+    verdict: "29 entries; all DOI verified; JOCN template compile ready"
+
+  MANUSCRIPT_FACT_GATE:
+    status: PASS
+    evidence: paper/writing_assets/claim_evidence_matrix_v3_2.csv
+    verdict: "All claims mapped to evidence"
+
+  MANUSCRIPT_WRITING_GATE:
+    status: OPEN
+    evidence: ALL_GATES_PASS
+    verdict: "All audits pass; fact skeleton ready; Introduction/Discussion/Conclusion for web AI + user"
+
+claims_removed:
+  - PROBE_EFFICIENT (maximin outperforms PAHC composite)
+  - RISK_CONTROLLED (conformal fails on hard shifts)
+  - NNLS_STACKING (anomalous 0.237 not reproducible)
+  - GROUP_AWARE_CONFORMAL (not actually implemented)
+
+recommended_title: >-
+  Physics-Anchored Hybrid Committees for QoT Estimation under WDM Configuration Shift
+
+final_freeze: releases/experiment_freeze_v3_2_20260728/

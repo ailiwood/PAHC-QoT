@@ -1,0 +1,53 @@
+# Run Registry · 2026-07-27 起所有 run 的可恢复索引
+# 格式约定：每个 run 一行；字段为最小可追溯集
+# 写入规则：每个新 run 完成后立即 append；不得删除/覆盖历史记录
+# 关联文档：results/fact_cards/, results/tables/, results/logs/
+
+run_registry:
+  schema_version: "1.0"
+  created: "2026-07-27"
+  last_update: "2026-07-27"
+  project_root: "G:\\000project\\main_xia\\02"
+
+  runs: []
+
+  # 索引（自动生成；列出已完成 run 的简短信息）
+  completed_runs: []
+  in_progress_runs: []
+
+  # 环境指纹（每次新 run 引用，避免重复记录）
+  environment_fingerprint:
+    python: "3.11.15"
+    conda_env: "qot02"
+    torch: "2.9.1+cpu"
+    cuda_available: false
+    cpu: "AMD Ryzen 9 9950X 16-Core Processor"
+    tabpfn_version: "8.0.8"
+    tabpfn_license: "tabpfn-3-license-v1.0 (ACCEPTED)"
+    tabpfn_token_status: "VALID"
+    tabicl: "TabICLRegressor @ tabicl._sklearn.regressor"
+    tabdpt: "TabDPTRegressor @ tabdpt.regressor"
+    mitra: "MitraModel @ autogluon.tabular.models.mitra.mitra_model"
+    mapie: "1.4.1"
+    sklearn: "1.7.2"
+    xgboost: "3.1.3"
+    lightgbm: "4.6.0"
+    catboost: "1.2.10"
+
+  # 资源限制（CPU-only 环境的预规划）
+  resource_limits:
+    gpu: "UNAVAILABLE — all TFM in CPU"
+    max_concurrent_runs: 2
+    tabpfn_max_k: 40  # k=80 仅 TabICL/TabDPT
+    time_budget_per_outer_task_seconds: 14400  # 4 小时
+
+  # 主数据指纹（数据变化时更新）
+  data_fingerprints:
+    hhi_experimental_dataset_01:
+      status: "downloading"
+      current_size_bytes: 0  # 实时更新
+      expected_path: "data/raw/hhi_datacloud/experimental_dataset_01/experimental_dataset_01.zip"
+      sha256: null
+      download_started_utc: "2026-07-27T16:45:00"
+      source_url: "https://networkdata.hhi.fraunhofer.de/ (register for access)"
+      license: "CC-BY-4.0 (Santos et al. 2024 JOCN, DOI: 10.1364/JOCN.531788)"
