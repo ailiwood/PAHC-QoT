@@ -1,0 +1,7 @@
+display_name,package_name,package_version,model_id,model_generation,provider,license,redistributable,checksum,acquisition_method,access_date,notes
+CatBoost,catboost,1.2.10,catboost-1.2.10,N/A,Yandex,Apache 2.0,Yes,N/A,pip install catboost,2026-07-27,GPU training enabled
+TabICLv2,tabicl,2.1.1,tabicl-v2.1.1,2nd gen,INRIA Soda,Apache 2.0,Yes,N/A,pip install tabicl,2026-07-27,In-context learning TFM
+TabDPT,tabdpt,1.2.0,tabdpt-v1.2.0,1st gen,Layer 6 AI,MIT,Yes,N/A,pip install tabdpt,2026-07-27,CPU-only on Windows (no Triton/flash_attn)
+TabPFN v3,tabpfn,8.1.0,tabpfn-v3,3rd gen,Prior Labs,Prior Labs License v1.0,No (API key required),N/A,pip install tabpfn + license activation,2026-07-27,Requires priorlabs.ai API key
+Mitra,autogluon,1.5.0,mitra-autogluon-1.5.0,1st gen,AWS/AutoGluon,Apache 2.0,Yes,N/A,pip install autogluon,2026-07-27,Accessed via autogluon.tabular.models.mitra; failed on CAV/CUT tasks
+Physics proxy (ridge),scikit-learn,1.7.2,ridge-alpha-1.0,N/A,scikit-learn,BSD,Yes,N/A,pip install scikit-learn,2026-07-27,Linear ridge on 5 physical variables

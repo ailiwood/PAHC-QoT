@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Physics-Anchored Hybrid Committees for QoT Estimation under WDM Configuration Shift"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Jiangzhen
+    family-names: Xia
+    email: xiajzs@sina.com
+    affiliation: "Shanghai Technical Institute of Electronics & Information"
+  - given-names: Huabin
+    family-names: Xu
+    affiliation: "Shanghai Polytechnic University"
+repository-code: "https://github.com/PENDING/PAHC-QoT"
+url: "https://github.com/PENDING/PAHC-QoT"
+abstract: "Physics-Anchored Hybrid Committee (PAHC) for quality-of-transmission estimation in WDM optical networks under explicit configuration shift."
+keywords:
+  - optical networks
+  - quality of transmission
+  - machine learning
+  - tabular foundation models
+  - conformal prediction
+  - configuration shift
+license: MIT
+version: 1.0.0
+date-released: "2026-07-28"
