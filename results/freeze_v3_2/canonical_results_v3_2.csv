@@ -1,0 +1,49 @@
+task,task_short,model,mae,rmse,p95,n_test_rows,source,model_type
+distance_out_fine,Tdist,CatBoost,1.898193,1.995842,3.254864,3168,frozen_predictions_v2,single_model
+distance_out_fine,Tdist,TabICLv2,0.66476,0.868189,1.81173,3168,frozen_predictions_v2,single_model
+distance_out_fine,Tdist,TabDPT,1.189923,1.337277,2.264291,3168,frozen_predictions_v2,single_model
+distance_out_fine,Tdist,PAHC,0.406423,0.523239,0.999737,3168,frozen_predictions_v2,frozen_committee
+distance_out_fine,Tdist,Direct committee (stored),0.793078,0.917873,1.683365,3168,frozen_predictions_v2,frozen_committee
+distance_out_fine,Tdist,CatBoost,1.892465,1.983694,3.222785,3168,frozen_predictions_v3_gpu,single_model
+distance_out_fine,Tdist,TabPFN_v3,4.179992,4.314859,6.64378,3168,frozen_predictions_v3_gpu,single_model
+distance_out_fine,Tdist,Mitra,1.772006,1.856573,2.709591,3168,frozen_predictions_v3_gpu,single_model
+distance_out_fine,Tdist,Direct committee (canonical),0.896696,1.019553,1.823027,3168,computed_from_frozen_v2,derived_committee
+distance_out_fine,Tdist,Physics proxy (ridge),0.862206,,,3168,ablation_table_v3_1,physics_baseline
+modulation_out_fine,Tmod,CatBoost,0.151069,0.378596,0.365625,6336,frozen_predictions_v2,single_model
+modulation_out_fine,Tmod,TabICLv2,0.148683,0.376584,0.359805,6336,frozen_predictions_v2,single_model
+modulation_out_fine,Tmod,TabDPT,0.1427,0.373814,0.355554,6336,frozen_predictions_v2,single_model
+modulation_out_fine,Tmod,PAHC,0.146812,0.375921,0.358545,6336,frozen_predictions_v2,frozen_committee
+modulation_out_fine,Tmod,Direct committee (stored),0.145643,0.375165,0.357929,6336,frozen_predictions_v2,frozen_committee
+modulation_out_fine,Tmod,CatBoost,0.151296,0.379332,0.371553,6336,frozen_predictions_v3_gpu,single_model
+modulation_out_fine,Tmod,TabPFN_v3,0.146756,0.376243,0.35869,6336,frozen_predictions_v3_gpu,single_model
+modulation_out_fine,Tmod,Mitra,0.151626,0.378522,0.369187,6336,frozen_predictions_v3_gpu,single_model
+modulation_out_fine,Tmod,Direct committee (canonical),0.1456,0.375186,0.357825,6336,computed_from_frozen_v2,derived_committee
+modulation_out_fine,Tmod,Physics proxy (ridge),0.617069,,,6336,ablation_table_v3_1,physics_baseline
+baud_rate_out_fine,Tbaud,CatBoost,1.395903,1.448325,1.884925,6336,frozen_predictions_v2,single_model
+baud_rate_out_fine,Tbaud,TabICLv2,1.394002,1.422858,1.852754,6336,frozen_predictions_v2,single_model
+baud_rate_out_fine,Tbaud,TabDPT,1.376438,1.406603,1.842576,6336,frozen_predictions_v2,single_model
+baud_rate_out_fine,Tbaud,PAHC,1.38989,1.4214,1.855603,6336,frozen_predictions_v2,frozen_committee
+baud_rate_out_fine,Tbaud,Direct committee (stored),1.387974,1.419817,1.855145,6336,frozen_predictions_v2,frozen_committee
+baud_rate_out_fine,Tbaud,CatBoost,1.390201,1.421384,1.862665,6336,frozen_predictions_v3_gpu,single_model
+baud_rate_out_fine,Tbaud,TabPFN_v3,1.392536,1.421481,1.852256,6336,frozen_predictions_v3_gpu,single_model
+baud_rate_out_fine,Tbaud,Mitra,1.409332,1.438465,1.88686,6336,frozen_predictions_v3_gpu,single_model
+baud_rate_out_fine,Tbaud,Direct committee (canonical),1.388005,1.419834,1.854865,6336,computed_from_frozen_v2,derived_committee
+baud_rate_out_fine,Tbaud,Physics proxy (ridge),1.397633,,,6336,ablation_table_v3_1,physics_baseline
+cav_out,Tcav,CatBoost,0.109132,0.153639,0.29147,144,frozen_predictions_v2,single_model
+cav_out,Tcav,TabICLv2,0.090981,0.125278,0.264274,144,frozen_predictions_v2,single_model
+cav_out,Tcav,TabDPT,0.095891,0.132139,0.281296,144,frozen_predictions_v2,single_model
+cav_out,Tcav,PAHC,0.092713,0.129636,0.274321,144,frozen_predictions_v2,frozen_committee
+cav_out,Tcav,Direct committee (stored),0.09501,0.132309,0.270234,144,frozen_predictions_v2,frozen_committee
+cav_out,Tcav,CatBoost,0.095381,0.127143,0.26244,144,frozen_predictions_v3_gpu,single_model
+cav_out,Tcav,TabPFN_v3,0.08796,0.120105,0.258629,144,frozen_predictions_v3_gpu,single_model
+cav_out,Tcav,Mitra,,,,144,frozen_predictions_v3_gpu,single_model_FAILED
+cav_out,Tcav,Direct committee (canonical),0.095496,0.13313,0.272188,144,computed_from_frozen_v2,derived_committee
+cut_out,Tcut,CatBoost,1.403945,1.484261,2.197102,1408,frozen_predictions_v2,single_model
+cut_out,Tcut,TabICLv2,10.167853,10.442911,13.571852,1408,frozen_predictions_v2,single_model
+cut_out,Tcut,TabDPT,1.552611,1.605546,2.163879,1408,frozen_predictions_v2,single_model
+cut_out,Tcut,PAHC,1.039771,1.127996,1.867405,1408,frozen_predictions_v2,frozen_committee
+cut_out,Tcut,Direct committee (stored),4.376425,4.425652,5.363024,1408,frozen_predictions_v2,frozen_committee
+cut_out,Tcut,CatBoost,1.680368,1.717402,2.300684,1408,frozen_predictions_v3_gpu,single_model
+cut_out,Tcut,TabPFN_v3,2.96315,3.290556,5.958619,1408,frozen_predictions_v3_gpu,single_model
+cut_out,Tcut,Mitra,,,,1408,frozen_predictions_v3_gpu,single_model_FAILED
+cut_out,Tcut,Direct committee (canonical),4.374502,4.422906,5.376408,1408,computed_from_frozen_v2,derived_committee

@@ -1,0 +1,66 @@
+category,path,description,status,authority_level,freeze_version,notes
+manuscript_tex,000final/main.tex,Current JOCN manuscript LaTeX source (385 lines 13pp),PRESENT,PRIMARY,v3.2,optics-article class; 7 figures referenced; 2 core tables
+manuscript_pdf,000final/main.pdf,Compiled manuscript PDF (497KB),PRESENT,PRIMARY,v3.2,15 pages compiled with optica-article
+manuscript_bbl,000final/main.bbl,Compiled bibliography .bbl file,PRESENT,DERIVED,v3.2,29 references
+manuscript_bib,000final/references.bib,BibTeX reference database (29 entries),PRESENT,PRIMARY,v3.2,All entries DOI-verified
+manuscript_cls,000final/optica-article.cls,JOCN/Optica article class file,PRESENT,TEMPLATE,v3.2,From optica-universal-template
+manuscript_bst,000final/opticajnl.bst,JOCN bibliography style file,PRESENT,TEMPLATE,v3.2,From optica-universal-template
+manuscript_ldf,000final/jabbrv-ltwa-all.ldf,JabRef abbreviation list (all),PRESENT,TEMPLATE,v3.2,Journal abbreviation support
+manuscript_ldf,000final/jabbrv-ltwa-en.ldf,JabRef abbreviation list (English),PRESENT,TEMPLATE,v3.2,Journal abbreviation support
+manuscript_sty,000final/jabbrv.sty,JabRef abbreviation style,PRESENT,TEMPLATE,v3.2,Journal abbreviation support
+manuscript_compile,000final/compile.cmd,LaTeX compilation script,PRESENT,UTILITY,v3.2,pdflatex+bibtex+pdflatex*2
+figure_vector,000final/figures/vector/fig1_experimental_design.pdf,Fig 1: Experimental design and configuration-shift protocol,PRESENT,PRIMARY,v3.2,Vector PDF
+figure_vector,000final/figures/vector/fig2_pahc_architecture.pdf,Fig 2: PAHC architecture diagram,PRESENT,PRIMARY,v3.2,Vector PDF
+figure_vector,000final/figures/vector/fig3_main_performance.pdf,Fig 3: Main MAE performance across 5 tasks,PRESENT,PRIMARY,v3.2,Vector PDF
+figure_vector,000final/figures/vector/fig4_physics_ablation.pdf,Fig 4: Physics anchor ablation,PRESENT,PRIMARY,v3.2,Vector PDF
+figure_vector,000final/figures/vector/fig6_active_selection.pdf,Fig 6: Active measurement selection,PRESENT,PRIMARY,v3.2,Vector PDF
+figure_vector,000final/figures/vector/fig7_conformal_coverage.pdf,Fig 7: Conformal coverage diagnostic,PRESENT,PRIMARY,v3.2,Vector PDF
+figure_missing,000final/figures/vector/fig5_*.pdf,Fig 5: Intentionally removed per manuscript note,MISSING,REMOVED,v3.2,Removed because generation script used illustrative data not frozen predictions
+freeze_manifest,releases/experiment_freeze_v3_2_20260728/RELEASE_MANIFEST.md,Release manifest for freeze v3.2,PRESENT,PRIMARY,v3.2,ALL GATES PASS; MANUSCRIPT_WRITING_GATE=OPEN
+freeze_sha256,releases/experiment_freeze_v3_2_20260728/SHA256SUMS.txt,SHA256 checksums for all freeze assets,PRESENT,PRIMARY,v3.2,45 files tracked
+freeze_predictions,releases/experiment_freeze_v3_2_20260728/predictions/,GPU model predictions (CatBoost/Mitra/TabPFN_v3 parquet),PRESENT,PRIMARY,v3.2,12 parquet files; TabICLv2/TabDPT/PAHC predictions in results/predictions_v2/
+freeze_tables,releases/experiment_freeze_v3_2_20260728/tables/,Freeze-stage tables (ablation/active_probing/risk_control),PRESENT,PRIMARY,v3.2,CSV format
+freeze_docs,releases/experiment_freeze_v3_2_20260728/docs/,Audit and contract documents,PRESENT,PRIMARY,v3.2,CAV reconciliation/NNLS audit/conformal audit/experimental unit contract
+freeze_external,releases/experiment_freeze_v3_2_20260728/external/,External replication data and audit,PRESENT,PRIMARY,v3.2,Alibaba replication
+freeze_logs,releases/experiment_freeze_v3_2_20260728/logs/,GPU environment logs and model smoke test,PRESENT,PRIMARY,v3.2,Conda/pip freeze; torch smoke; GPU gate verdict
+freeze_references,releases/experiment_freeze_v3_2_20260728/references/,Reference audit CSV and references.bib copy,PRESENT,PRIMARY,v3.2,29 entries DOI-verified
+freeze_claims,releases/experiment_freeze_v3_2_20260728/claim_evidence_matrix_v3_2.csv,Claim-evidence matrix (10 claims),PRESENT,PRIMARY,v3.2,Maps claims to tables/figures/run_ids
+freeze_allowed_claims,releases/experiment_freeze_v3_2_20260728/allowed_and_prohibited_claims_v3_2.md,Allowed and prohibited claims document,PRESENT,PRIMARY,v3.2,Defines claim boundaries
+freeze_run_registry,releases/experiment_freeze_v3_2_20260728/run_registry_stage5_6.yaml,Run registry with gate metadata,PRESENT,PRIMARY,v3.2,All gates PASS
+results_predictions_v2,results/predictions_v2/,V2 predictions with all model columns (PAHC/committee/TabICLv2/TabDPT),PRESENT,PRIMARY,v2,Contains full PAHC+direct committee predictions for 5 tasks
+results_predictions_v3,results/predictions_v3_stage5/,V3 GPU predictions (CatBoost/Mitra/TabPFN_v3),PRESENT,PRIMARY,v3,GPU model runs
+results_tables_master,results/tables/table_v3_master_results.csv,Master results table (28 rows across 5 tasks),PRESENT,PRIMARY,v3,Canonical MAE values for all models
+results_tables_ablation,results/tables/table_multitask_ablation_v3_1.csv,Multi-task ablation table with physics proxy and direct committee,PRESENT,PRIMARY,v3.1,Source of paper Table 2 numbers
+results_tables_active,results/tables/table_active_probing_comparison_v3_1.csv,Active probing comparison (5 strategies × tasks × seeds × k),PRESENT,PRIMARY,v3.1,375 evaluation cells
+results_tables_risk,results/tables/table_empirical_risk_control_v3_1.csv,Empirical risk control / conformal coverage,PRESENT,PRIMARY,v3.1,Split conformal coverage results
+results_tables_external,results/tables/table_external_replication_v3.csv,External Alibaba replication results,PRESENT,PRIMARY,v3,4 OCH groups
+results_tables_significance,results/tables/table_05_significance_v3.csv,Statistical significance (paired bootstrap + Holm),PRESENT,PRIMARY,v3,Cluster-bootstrap p-values
+results_tables_factcard,results/tables/fact_card_v3_stage5.csv,Fact card v3 stage5 (10 claims with run_ids),PRESENT,PRIMARY,v3,Claim-to-source traceability
+results_figures_vector,results/figures/vector/,Vector figures (PDF+SVG) for all 7 figures,PRESENT,SECONDARY,v2,Original vector figures before copying to 000final
+results_figures_raster,results/figures/raster/,Raster figures (PNG) for all 7 figures,PRESENT,SECONDARY,v2,1200dpi PNG versions
+results_figures_captions,results/figures/captions/,Figure captions as markdown,PRESENT,SECONDARY,v2,7 caption files
+results_environment,results/environment/gpu_v3/,GPU environment snapshots,PRESENT,PRIMARY,v3,Conda/pip freeze; GPU inventory; torch smoke
+results_external,results/external/alibaba/external_predictions.csv,Alibaba external predictions CSV,PRESENT,PRIMARY,v3,10322 rows × OCH groups
+results_logs,results/logs/,Download and run logs,PRESENT,SECONDARY,various,Historical logs
+src_scripts,src/,Source code organized by module,PRESENT,PRIMARY,various,data/features/physics/models/active_probing/conformal/evaluation/utils
+configs,configs/,Experiment configuration files,PRESENT,PRIMARY,v3,run_registry.yaml; experiment_protocol_frozen.yaml
+docs_audit,docs/,Project documentation,PRESENT,SECONDARY,various,Data audit; split contract; information tiers
+paper_stage_reports,paper/stage_reports/,Stage reports,PRESENT,SECONDARY,various,Historical stage reports
+paper_handoff,paper/handoff/,Handoff documents for web AI,PRESENT,SECONDARY,various,CC-to-webAI handoff files
+paper_latex,paper/latex/,Earlier LaTeX drafts and figures,PRESENT,SECONDARY,various,Pre-000final drafts
+tests,tests/,Unit tests,PRESENT,UTILITY,various,test_no_leakage.py etc
+data_raw,data/raw/hhi_datacloud/,Raw HHI data (35GB zip),PRESENT,READONLY,v1,SHA256 verified; not for public redistribution
+data_interim,data/interim/hhi_datacloud/experimental_dataset_01/,Extracted HHI data (23 files),PRESENT,READONLY,v1,12672 rows × 66 columns
+ssot_design,00最终研究设计/,Research design SSOT documents,PRESENT,READONLY,N/A,选题推荐与选题设计.md + 文献梳理清单.md
+workflow_md,workflow.md,Stage-by-stage execution manual,PRESENT,READONLY,N/A,CC workflow reference
+project_instruction,project_instruction.md,Web AI instruction local copy,PRESENT,READONLY,N/A,Reference only
+old_project,../performence/,Previous rejected manuscript project,PRESENT,READONLY,N/A,Audit only; do not modify
+git_status,N/A (no git repo),Git repository not initialized,ABSENT,NEEDED,N/A,Must be created in Gate E
+zenodo_doi,N/A,Zenodo DOI not yet minted,ABSENT,NEEDED,N/A,Must be created in Gate E or documented as pending
+split_contract_json,N/A,Frozen split contract JSON not found,ABSENT,NEEDED,v3.2,Must be generated in Gate C
+canonical_results_csv,N/A,Canonical results CSV not yet created,ABSENT,NEEDED,v3.2,Must be generated in Gate B
+code_release,N/A,Release-ready code repository not yet created,ABSENT,NEEDED,N/A,Must be created in Gate D
+environment_lock,N/A,Environment lock files incomplete,ABSENT,NEEDED,N/A,Needs environment-lock-win64.yml in Gate D
+model_registry,N/A,Model registry CSV not yet created,ABSENT,NEEDED,N/A,Must be created in Gate D
+license_file,N/A,LICENSE file not found,ABSENT,NEEDED,N/A,Must be created in Gate D
+readme_repo,N/A,Repository README.md not found,ABSENT,NEEDED,N/A,Must be created in Gate D

@@ -1,0 +1,6 @@
+task,held_out_dim,train_values,test_values,n_dev,n_cal,n_test,n_test_groups
+distance_out_fine,Distance(km),"[0, 80, 160]",[240],7603,1901,3168,3168
+modulation_out_fine,Modulation Order,[4],[16],5069,1267,6336,6336
+baud_rate_out_fine,Symbol Rate (GB),[28],[32],5069,1267,6336,6336
+cav_out,CAV,183 of 184 CAVs,1 frozen held-out CAV (identified in split contract),10022,2506,144,144
+cut_out,CUT #,8 of 9 CUT positions,1 frozen held-out CUT position (identified in split contract),9011,2253,1408,1408
